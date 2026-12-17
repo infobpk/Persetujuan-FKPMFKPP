@@ -6,6 +6,15 @@
 
 Bagikan link ini kepada pewarta & pengajar.
 
+## Buka / tutup formulir
+
+Di Supabase proyek **InfoBPKPKKKAJ**: **Table Editor → `pengaturan`**, baris **`persetujuan_buka`**, kolom `nilai`:
+
+- `ya` : formulir menerima jawaban
+- `tidak` : formulir ditutup (pengunjung melihat "Formulir sudah ditutup", dan database menolak kiriman)
+
+Berlaku langsung, tanpa mengubah GitHub.
+
 ## Melihat jawaban
 
 Jawaban tersimpan di Supabase, proyek **InfoBPKPKKKAJ**:

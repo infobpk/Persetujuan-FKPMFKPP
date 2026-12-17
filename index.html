@@ -153,6 +153,11 @@ button{font:inherit;cursor:pointer;border-radius:8px}
 <button type="submit" class="kirim" id="kirim">Kirim</button>
 </form>
 
+<div class="kartu" id="tutup" hidden style="text-align:center">
+<h2 style="margin-top:4px">Formulir sudah ditutup</h2>
+<p>Terima kasih atas perhatian Anda. Formulir ini sedang tidak menerima jawaban.</p>
+</div>
+
 <div class="kartu" id="selesai">
 <h2>Terima kasih!</h2>
 <p>Jawaban Anda sudah kami terima.</p>
@@ -240,6 +245,7 @@ button{font:inherit;cursor:pointer;border-radius:8px}
       .from(c.TABEL||'persetujuan_pewarta').insert(data)
       .then(function(r){
         btn.disabled=false; btn.textContent='Kirim';
+        if(r.error && (r.error.code==='42501' || /row-level security/i.test(r.error.message||''))){ tampilTutup(); return; }
         if(r.error){ pesan.className='err'; pesan.textContent='Maaf, jawaban belum terkirim. Periksa koneksi internet lalu coba lagi.'; window.scrollTo(0,0); console.error(r.error); return; }
         f.style.display='none'; $('#selesai').style.display='block'; window.scrollTo(0,0);
       }, function(err){
@@ -247,6 +253,14 @@ button{font:inherit;cursor:pointer;border-radius:8px}
         pesan.className='err'; pesan.textContent='Maaf, jawaban belum terkirim. Periksa koneksi internet lalu coba lagi.'; window.scrollTo(0,0); console.error(err);
       });
   });
+  function tampilTutup(){ f.style.display='none'; $('#selesai').style.display='none'; pesan.className=''; pesan.textContent=''; $('#tutup').hidden=false; window.scrollTo(0,0); }
+  // Buka/tutup formulir: Supabase > pengaturan > persetujuan_buka (ya/tidak)
+  (function(){
+    var c=window.FORM_SUPABASE||window.BPK_SUPABASE||{};
+    if(!window.supabase||!c.SUPABASE_URL||!c.SUPABASE_KEY) return;
+    window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY,{auth:{persistSession:false}})
+      .rpc('persetujuan_buka').then(function(r){ if(!r.error && r.data===false) tampilTutup(); }, function(){});
+  })();
   $('#lagi').onclick=function(){ f.reset(); ds.innerHTML=''; tambahSosmed(); aturLanjutan(); $('#selesai').style.display='none'; f.style.display=''; window.scrollTo(0,0); };
 })();
 </script>
