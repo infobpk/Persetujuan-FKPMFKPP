@@ -8,7 +8,10 @@ Bagikan link ini kepada pewarta & pengajar.
 
 ## Buka / tutup formulir
 
-Di Supabase proyek **InfoBPKPKKKAJ**: **Table Editor → `pengaturan`**, baris **`persetujuan_buka`**, kolom `nilai`:
+**Cara mudah (tombol):** buka https://infobpk.github.io/Info-BPK/member/admin/, masuk dengan akun admin,
+lalu di kartu **Formulir Persetujuan Data** klik **Tutup formulir** / **Buka formulir**.
+
+**Cara lain (Supabase):** di Supabase proyek **InfoBPKPKKKAJ**: **Table Editor → `pengaturan`**, baris **`persetujuan_buka`**, kolom `nilai`:
 
 - `ya` : formulir menerima jawaban
 - `tidak` : formulir ditutup (pengunjung melihat "Formulir sudah ditutup", dan database menolak kiriman)
