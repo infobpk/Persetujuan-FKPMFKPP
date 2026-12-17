@@ -32,20 +32,24 @@ tinggi ±84–120 px), label "FORMULIR PERSETUJUAN", judul "Data Pewarta & Penga
 2. Perutusan dari PDPKK/Komkat/Perduki (dropdown, wajib). Diambil dari tab "6. Data PD" Sheet
    "Tim FKPP_Data 2026_061" (id `19GEszf5R7Sh7UygCusHJHq6zex44Cf_UrpMkVmHd_F0`). **OMPKK dan PD Kampus tidak dimasukkan.**
    Data ada di blok `<script id="data-pd">` (format `[[kelompok, [nama PD (Paroki)…]], …]`).
-3. Izin publikasi media sosial & email (Ya/Tidak, wajib)
+3. Izin publikasi media sosial, email & foto (Ya/Tidak, wajib)
 4. Izin usia & no HP hanya untuk koordinator/seksi pewartaan PD (Ya/Tidak, wajib)
 5. Media sosial (boleh lebih dari satu) – **muncul & wajib bila no. 3 = Ya**
 6. Email – **muncul & wajib bila no. 3 = Ya**
-7. No WhatsApp – muncul & wajib bila no. 4 = Ya (disimpan format `62…`)
-8. Tanggal lahir – muncul & wajib bila no. 4 = Ya
-9. Ada data yang ingin ditambah/diubah? (Ya/Tidak, wajib, selalu tampil)
-10. Kolom isian perubahan – muncul & wajib bila no. 9 = Ya
+7. Foto – **muncul & wajib bila no. 3 = Ya**. Diperkecil di perangkat (sisi terpanjang 800 px, JPG), diunggah ke
+   Storage bucket privat `foto-persetujuan` dengan nama `<uuid>.jpg`; nama file disimpan di kolom `foto`.
+8. No WhatsApp – muncul & wajib bila no. 4 = Ya (disimpan format `62…`)
+9. Tanggal lahir – muncul & wajib bila no. 4 = Ya
+10. Ada data yang ingin ditambah/diubah? (Ya/Tidak, wajib, selalu tampil)
+11. Kolom isian perubahan – muncul & wajib bila no. 10 = Ya
 
 ## Supabase (proyek InfoBPKPKKKAJ)
 
 - Tabel `public.persetujuan_pewarta`: kolom `nama, pd, izin_publik, izin_koordinator, sosmed text[], email, whatsapp,
-  tanggal_lahir, ada_perubahan, perubahan, dikirim`. Check constraint menegakkan aturan wajib/tampil di atas.
+  tanggal_lahir, ada_perubahan, perubahan, foto, dikirim`. Check constraint menegakkan aturan wajib/tampil di atas.
   RLS: pengunjung (anon) **hanya boleh insert** (kolom tertentu), tidak bisa membaca.
+- Storage bucket `foto-persetujuan` (privat, maks 2 MB, image/jpeg): anon hanya boleh **insert** (nama `<uuid>.jpg`,
+  hanya saat formulir buka). Admin melihat foto di Supabase → Storage → foto-persetujuan.
 - View `public.persetujuan_pewarta_terbaru`: satu baris per nama (jawaban terakhir) + kolom `usia`.
 - Buka/tutup: `public.pengaturan` kunci `persetujuan_buka` (`ya`/`tidak`). Fungsi `persetujuan_buka()` (anon boleh),
   policy insert memakai `with check (persetujuan_buka())`. Halaman memanggil `rpc('persetujuan_buka')` saat dimuat
