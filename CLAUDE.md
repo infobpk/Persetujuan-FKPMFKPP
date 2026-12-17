@@ -1,0 +1,62 @@
+# CLAUDE.md – Formulir Persetujuan Data Pewarta & Pengajar FKPM FKPP
+
+Baca file ini sebelum mengubah apa pun. Balas pengguna dalam **Bahasa Indonesia**, langkah jelas dan bertahap
+(pengguna memakai Mac, GitHub Desktop, Finder, dan dashboard Supabase).
+
+Kondisi per **17 Des 2026**.
+
+## Ringkasan
+
+- Link formulir: **https://infobpk.github.io/Persetujuan-FKPMFKPP/** (GitHub Pages, branch `main`, folder root).
+- Repo publik `infobpk/Persetujuan-FKPMFKPP`. Formulir ini **terpisah** dari situs Info-BPK (jangan ditaruh di Halaman Utama Info-BPK; pengguna sudah meminta begitu).
+- Jawaban disimpan di Supabase proyek **InfoBPKPKKKAJ** (ref `tzkwrtjqnqgaowxfomvb`), **bukan** proyek terpisah
+  (paket gratis Supabase membatasi jumlah proyek).
+- File: `index.html` (halaman + daftar PD), `config.js` (URL & publishable key InfoBPKPKKKAJ), `setup-supabase.sql`
+  (riwayat SQL, sudah dijalankan semua), `logo-fkpm.png`, `logo-fkpp.png`, favicon.
+
+## Aturan
+
+1. Repo publik: **jangan** taruh data pribadi (jawaban, nomor HP, tanggal lahir) di repo.
+2. **Jangan** pakai/minta `service_role`/secret key. `config.js` hanya berisi publishable key.
+3. Jangan minta atau menuliskan kata sandi di chat.
+4. Setelah mengubah `index.html`, uji dengan Playwright (lebar 390 & 1366 px, mock `window.supabase`), lalu push ke `main`.
+   Perubahan tampilan perlu konfirmasi pengguna dulu sebelum push.
+5. Kalau mengganti gambar logo, naikkan `?v=` di tag `<img>` supaya browser memuat versi baru.
+
+## Isi formulir (keputusan pengguna)
+
+Banner: bilah gelap "BPK PKK KAJ · Persetujuan Data", lalu kartu dengan logo FKPM & FKPP berdampingan (ukuran kecil,
+tinggi ±84–120 px), label "FORMULIR PERSETUJUAN", judul "Data Pewarta & Pengajar". Tidak ada teks "aplikasi infoBPK" di banner.
+
+1. Nama (wajib)
+2. Perutusan dari PDPKK/Komkat/Perduki (dropdown, wajib). Diambil dari tab "6. Data PD" Sheet
+   "Tim FKPP_Data 2026_061" (id `19GEszf5R7Sh7UygCusHJHq6zex44Cf_UrpMkVmHd_F0`). **OMPKK dan PD Kampus tidak dimasukkan.**
+   Data ada di blok `<script id="data-pd">` (format `[[kelompok, [nama PD (Paroki)…]], …]`).
+3. Izin publikasi media sosial & email (Ya/Tidak, wajib)
+4. Izin usia & no HP hanya untuk koordinator/seksi pewartaan PD (Ya/Tidak, wajib)
+5. Media sosial (boleh lebih dari satu) – **muncul & wajib bila no. 3 = Ya**
+6. Email – **muncul & wajib bila no. 3 = Ya**
+7. No WhatsApp – muncul & wajib bila no. 4 = Ya (disimpan format `62…`)
+8. Tanggal lahir – muncul & wajib bila no. 4 = Ya
+9. Ada data yang ingin ditambah/diubah? (Ya/Tidak, wajib, selalu tampil)
+10. Kolom isian perubahan – muncul & wajib bila no. 9 = Ya
+
+## Supabase (proyek InfoBPKPKKKAJ)
+
+- Tabel `public.persetujuan_pewarta`: kolom `nama, pd, izin_publik, izin_koordinator, sosmed text[], email, whatsapp,
+  tanggal_lahir, ada_perubahan, perubahan, dikirim`. Check constraint menegakkan aturan wajib/tampil di atas.
+  RLS: pengunjung (anon) **hanya boleh insert** (kolom tertentu), tidak bisa membaca.
+- View `public.persetujuan_pewarta_terbaru`: satu baris per nama (jawaban terakhir) + kolom `usia`.
+- Buka/tutup: `public.pengaturan` kunci `persetujuan_buka` (`ya`/`tidak`). Fungsi `persetujuan_buka()` (anon boleh),
+  policy insert memakai `with check (persetujuan_buka())`. Halaman memanggil `rpc('persetujuan_buka')` saat dimuat
+  dan menampilkan "Formulir sudah ditutup".
+- Tombol buka/tutup untuk admin ada di repo Info-BPK, `member/admin/` (kartu "Formulir Persetujuan Data"),
+  memanggil `atur_persetujuan(p_buka)` dan `jumlah_persetujuan()` (keduanya hanya untuk `member.admin = true`).
+- Untuk pertanyaan baru: tambah kolom + `grant insert (kolom)` ke `anon, authenticated` + perbarui view & constraint,
+  lalu tambahkan SQL-nya ke `setup-supabase.sql` dan ke `member/persetujuan.sql` di repo Info-BPK.
+
+## Melihat jawaban
+
+Supabase → InfoBPKPKKKAJ → Table Editor → `persetujuan_pewarta_terbaru` (Export → CSV). Atau baca lewat SQL
+(`select … from public.persetujuan_pewarta_terbaru`). Jawaban uji coba "er" (17 Des 16.56) **jangan dihapus**
+sampai pengguna meminta.
