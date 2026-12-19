@@ -71,7 +71,7 @@ sampai pengguna meminta.
 - Urutan: 1 Perutusan (dropdown sama) → 2 Nama (dropdown sesuai perutusan + "Nama saya tidak ada di daftar" → isian) →
   3 Izin publik → 4 Media sosial & 5 Email (muncul & wajib bila 3 = Ya) → 6 Izin koordinator (nomornya jadi 4 bila 3 = Tidak) → Kirim.
   Tidak ada foto, WhatsApp, tanggal lahir, perubahan data.
-- Perutusan no. 1 = daftar formulir utama + **Mayo (Komunitas)** dan **Soundbless (Komunitas)** (khusus formulir-2).
+- Perutusan no. 1 = daftar formulir utama + **Mayo (Komunitas)** dan **Soundbless (Komunitas)**, tanpa Maria Yoseph (khusus formulir-2; sama dengan tab "6. Data PD" per 19 Des 2026).
 - Daftar nama (`<script id="data-nama">`): dari data `pewarta` di `Info-BPK/pewarta/index.html`, PD-nya dipetakan ke label
   dropdown no. 1. Nama dari PD Satoq SMI, OMPKK BISA, OMK, PDKKMMC, Efesus MKK, KKY, "PDPKK" tidak terpetakan → mengisi lewat "Nama saya tidak ada di daftar".
   "PDPKK St. Theresia" → St. Theresia - Malam (Menteng); "PDPKK St. Stefanus" → St. Stefanus (Pagi) (Cilandak) (keputusan pengguna 19 Des).
