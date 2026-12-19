@@ -64,3 +64,16 @@ tinggi ±84–120 px), label "FORMULIR PERSETUJUAN", judul "Data Pewarta & Penga
 Supabase → InfoBPKPKKKAJ → Table Editor → `persetujuan_pewarta_terbaru` (Export → CSV). Atau baca lewat SQL
 (`select … from public.persetujuan_pewarta_terbaru`). Jawaban uji coba "er" (17 Des 16.56) **jangan dihapus**
 sampai pengguna meminta.
+
+## Formulir versi 2 (`formulir-2/`, dibuat 19 Des 2026)
+
+- Link: **https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-2/**. Salinan formulir utama; formulir utama tetap dipakai.
+- Urutan: 1 Perutusan (dropdown sama) → 2 Nama (dropdown sesuai perutusan + "Nama saya tidak ada di daftar" → isian) →
+  3 Izin publik → 4 Media sosial & 5 Email (muncul & wajib bila 3 = Ya) → 6 Izin koordinator (nomornya jadi 4 bila 3 = Tidak) → Kirim.
+  Tidak ada foto, WhatsApp, tanggal lahir, perubahan data.
+- Perutusan no. 1 = daftar formulir utama + **Mayo (Komunitas)** dan **Soundbless (Komunitas)** (khusus formulir-2).
+- Daftar nama (`<script id="data-nama">`): dari data `pewarta` di `Info-BPK/pewarta/index.html`, PD-nya dipetakan ke label
+  dropdown no. 1. Nama dari PD Satoq SMI, OMPKK BISA, OMK, PDKKMMC, Efesus MKK, KKY, "PDPKK St. Theresia",
+  "PDPKK St. Stefanus" (tanpa malam/pagi) tidak terpetakan → mengisi lewat "Nama saya tidak ada di daftar".
+- Supabase (InfoBPKPKKKAJ): tabel `persetujuan_pewarta2`, view `persetujuan_pewarta2_terbaru`, buka/tutup
+  `pengaturan.persetujuan2_buka` + fungsi `persetujuan2_buka()`. SQL: `formulir-2/setup-supabase.sql`.

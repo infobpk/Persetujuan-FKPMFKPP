@@ -1,0 +1,58 @@
+-- Formulir Persetujuan Data Pewarta & Pengajar – VERSI 2 (folder formulir-2)
+-- Link: https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-2/
+-- Jalankan sekali di Supabase proyek InfoBPKPKKKAJ: SQL Editor > New query > tempel > Run.
+-- Aman dijalankan ulang. Tidak mengubah formulir utama (tabel persetujuan_pewarta).
+
+create table if not exists public.persetujuan_pewarta2 (
+  id               uuid primary key default gen_random_uuid(),
+  dikirim          timestamptz not null default now(),
+  pd               text not null check (char_length(pd) between 1 and 200),          -- no. 1
+  nama             text not null check (char_length(btrim(nama)) between 2 and 120), -- no. 2
+  nama_di_daftar   boolean not null default true,  -- false = ditulis sendiri ("Nama saya tidak ada di daftar")
+  izin_publik      boolean not null,               -- no. 3
+  sosmed           text[] check (sosmed is null or (cardinality(sosmed) <= 10 and char_length(array_to_string(sosmed, '')) <= 2000)), -- no. 4
+  email            text check (email is null or (char_length(email) <= 200 and email ~ '^[^\s@]+@[^\s@]+\.[^\s@]+$')),                -- no. 5
+  izin_koordinator boolean not null,               -- no. 6
+  -- No. 4–5 wajib bila no. 3 = Ya, dan kosong bila no. 3 = Tidak.
+  constraint publik_sesuai_jawaban check (
+    (izin_publik and sosmed is not null and cardinality(sosmed) >= 1 and email is not null)
+    or (not izin_publik and sosmed is null and email is null)
+  )
+);
+
+alter table public.persetujuan_pewarta2 enable row level security;
+
+-- Pengunjung hanya boleh MENGIRIM jawaban (tidak bisa membaca).
+revoke all on public.persetujuan_pewarta2 from anon, authenticated;
+grant insert (pd, nama, nama_di_daftar, izin_publik, sosmed, email, izin_koordinator)
+  on public.persetujuan_pewarta2 to anon, authenticated;
+
+-- Buka/tutup: pengaturan.persetujuan2_buka (ya/tidak)
+insert into public.pengaturan (kunci, nilai, keterangan)
+values ('persetujuan2_buka', 'ya', 'Formulir Persetujuan versi 2 (formulir-2): ya = menerima isian; tidak = ditutup')
+on conflict (kunci) do nothing;
+
+create or replace function public.persetujuan2_buka()
+returns boolean language sql stable security definer set search_path = ''
+as $$
+  select coalesce((select lower(btrim(nilai)) from public.pengaturan where kunci = 'persetujuan2_buka'), 'ya') = 'ya'
+$$;
+revoke all on function public.persetujuan2_buka() from public;
+grant execute on function public.persetujuan2_buka() to anon, authenticated;
+
+drop policy if exists "kirim formulir" on public.persetujuan_pewarta2;
+create policy "kirim formulir" on public.persetujuan_pewarta2
+  for insert to anon, authenticated
+  with check (public.persetujuan2_buka());
+
+-- Untuk admin: jawaban TERBARU per nama (dibuka dari dasbor Supabase saja).
+create or replace view public.persetujuan_pewarta2_terbaru
+with (security_invoker = true) as
+select distinct on (lower(btrim(nama)))
+  pd, nama, nama_di_daftar, izin_publik, sosmed, email, izin_koordinator, dikirim
+from public.persetujuan_pewarta2
+order by lower(btrim(nama)), dikirim desc;
+
+revoke all on public.persetujuan_pewarta2_terbaru from anon, authenticated;
+
+select 'Selesai: tabel persetujuan_pewarta2 siap' as hasil;

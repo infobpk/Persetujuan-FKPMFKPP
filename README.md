@@ -6,6 +6,8 @@
 
 Bagikan link ini kepada pewarta & pengajar.
 
+**Versi 2:** https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-2/ (nama dipilih dari daftar sesuai perutusan; tanpa foto, WhatsApp, tanggal lahir). Jawabannya di tabel `persetujuan_pewarta2` / `persetujuan_pewarta2_terbaru`; buka/tutup lewat `pengaturan` baris `persetujuan2_buka`.
+
 ## Buka / tutup formulir
 
 **Cara mudah (tombol):** buka https://infobpk.github.io/Info-BPK/member/admin/, masuk dengan akun admin,
