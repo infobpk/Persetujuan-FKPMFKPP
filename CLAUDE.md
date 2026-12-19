@@ -26,11 +26,11 @@ Kondisi per **17 Des 2026**.
 ## Isi formulir (keputusan pengguna)
 
 Banner: bilah gelap "BPK PKK KAJ · Persetujuan Data", lalu kartu dengan logo FKPM & FKPP berdampingan (ukuran kecil,
-tinggi ±84–120 px), label "FORMULIR PERSETUJUAN", judul "Data Pewarta & Pengajar". Tidak ada teks "aplikasi infoBPK" di banner.
+tinggi ±84–120 px), label "FORMULIR PERSETUJUAN-2" (formulir lama; formulir-2 memakai "-1", keputusan pengguna 19 Des), judul "Data Pewarta & Pengajar". Tidak ada teks "aplikasi infoBPK" di banner.
 
 1. Nama (wajib)
 2. Perutusan dari PDPKK/Komkat/Perduki (dropdown, wajib). Diambil dari tab "6. Data PD" Sheet
-   "Tim FKPP_Data 2026_061" (id `19GEszf5R7Sh7UygCusHJHq6zex44Cf_UrpMkVmHd_F0`). **OMPKK dan PD Kampus tidak dimasukkan.**
+   "Tim FKPP_Data 2026_061" (id `19GEszf5R7Sh7UygCusHJHq6zex44Cf_UrpMkVmHd_F0`). **OMPKK dan PD Kampus tidak dimasukkan.** Per 19 Des 2026 sama dengan formulir-2 (ada Mayo & Soundbless, tanpa Maria Yoseph).
    Data ada di blok `<script id="data-pd">` (format `[[kelompok, [nama PD (Paroki)…]], …]`).
 3. Izin publikasi media sosial, email & foto (Ya/Tidak, wajib)
 4. Izin usia & no HP hanya untuk koordinator/seksi pewartaan PD (Ya/Tidak, wajib)
