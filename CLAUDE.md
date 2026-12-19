@@ -73,7 +73,7 @@ sampai pengguna meminta.
   Tidak ada foto, WhatsApp, tanggal lahir, perubahan data.
 - Perutusan no. 1 = daftar formulir utama + **Mayo (Komunitas)** dan **Soundbless (Komunitas)** (khusus formulir-2).
 - Daftar nama (`<script id="data-nama">`): dari data `pewarta` di `Info-BPK/pewarta/index.html`, PD-nya dipetakan ke label
-  dropdown no. 1. Nama dari PD Satoq SMI, OMPKK BISA, OMK, PDKKMMC, Efesus MKK, KKY, "PDPKK St. Theresia",
-  "PDPKK St. Stefanus" (tanpa malam/pagi) tidak terpetakan → mengisi lewat "Nama saya tidak ada di daftar".
+  dropdown no. 1. Nama dari PD Satoq SMI, OMPKK BISA, OMK, PDKKMMC, Efesus MKK, KKY, "PDPKK" tidak terpetakan → mengisi lewat "Nama saya tidak ada di daftar".
+  "PDPKK St. Theresia" → St. Theresia - Malam (Menteng); "PDPKK St. Stefanus" → St. Stefanus (Pagi) (Cilandak) (keputusan pengguna 19 Des).
 - Supabase (InfoBPKPKKKAJ): tabel `persetujuan_pewarta2`, view `persetujuan_pewarta2_terbaru`, buka/tutup
   `pengaturan.persetujuan2_buka` + fungsi `persetujuan2_buka()`. SQL: `formulir-2/setup-supabase.sql`.
