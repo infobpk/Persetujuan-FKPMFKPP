@@ -1,5 +1,5 @@
--- Formulir Persetujuan Data Pewarta & Pengajar – VERSI 2 (folder formulir-2)
--- Link: https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-2/
+-- Formulir Persetujuan Data Pewarta & Pengajar – Persetujuan-1 (folder formulir-1; dulu formulir-2)
+-- Link: https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-1/
 -- Jalankan sekali di Supabase proyek InfoBPKPKKKAJ: SQL Editor > New query > tempel > Run.
 -- Aman dijalankan ulang. Tidak mengubah formulir utama (tabel persetujuan_pewarta).
 

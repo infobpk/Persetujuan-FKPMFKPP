@@ -1,4 +1,4 @@
-// Pengaturan Supabase untuk Formulir Persetujuan (versi 2, folder formulir-2).
+// Pengaturan Supabase untuk Formulir Persetujuan-1 (folder formulir-1).
 // Jawaban disimpan di proyek Supabase InfoBPKPKKKAJ, tabel persetujuan_pewarta2
 // (terpisah dari formulir utama, tabel persetujuan_pewarta).
 // Kunci "publishable" ini memang boleh terlihat publik: aturan Row Level Security

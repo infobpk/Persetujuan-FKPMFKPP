@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulir Persetujuan-1 Data Pewarta & Pengajar – BPK PKK KAJ</title>
+<meta name="description" content="Formulir persetujuan pencantuman data pewarta & pengajar di aplikasi infoBPK.">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../favicon-512.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{--biru:#1d1012;--emas:#c9a227;--latar:#fbf3f3;--garis:#eadfe0;--teks:#1d1012;--redup:#6d5a5c;--merah:#b3121f;--hijau:#067647}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+.atas{background:#1d1012;color:#fff;padding:0 16px}
+.atas .in{max-width:720px;margin:0 auto;min-height:52px;display:flex;align-items:center;font-weight:700}
+.atas b{color:var(--emas)}
+.kartu.kop{border-top:5px solid var(--emas);border-radius:16px;overflow:hidden;padding-bottom:16px}
+.kop .banner{display:flex;justify-content:center;align-items:center;gap:clamp(20px,6vw,48px);padding:16px 0;background:#fff;margin:-18px -18px 16px;border-bottom:1px solid var(--garis)}
+.kop .banner img{height:clamp(84px,16vw,120px);width:auto}
+.kop .gk{margin:0 0 6px;color:var(--redup);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.kop h1{margin:0;font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.15}
+main{max-width:720px;margin:0 auto;padding:18px 16px 48px}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:18px 18px 20px;margin-bottom:14px}
+.kartu.info{font-size:.95rem;color:var(--redup)}
+.no{display:inline-block;min-width:1.6em;font-weight:700;color:var(--biru)}
+label.judul,legend{display:block;font-weight:600;margin:0 0 10px;padding:0}
+fieldset{border:0;margin:0;padding:0}
+.wajib{color:var(--merah)}
+.ket{font-size:.85rem;color:var(--redup);margin:-4px 0 10px}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=url],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--garis);border-radius:8px;background:#fff;color:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--emas);outline-offset:1px;border-color:var(--emas)}
+.pilihan{display:flex;gap:10px;flex-wrap:wrap}
+.pilihan label{flex:1 1 140px;display:flex;align-items:center;gap:8px;border:1px solid var(--garis);border-radius:8px;padding:10px 12px;cursor:pointer}
+.pilihan input{width:18px;height:18px;accent-color:var(--biru)}
+.pilihan label:has(input:checked){border-color:var(--biru);background:#fbf3f3}
+.sosmed{display:flex;gap:8px;margin-bottom:8px}
+.sosmed button{flex:0 0 auto}
+button{font:inherit;cursor:pointer;border-radius:8px}
+.kecil{background:#fff;border:1px solid var(--garis);padding:8px 12px;color:var(--biru)}
+.hapus{background:#fff;border:1px solid var(--garis);padding:0 12px;color:var(--merah)}
+.kirim{width:100%;background:var(--biru);color:#fff;border:0;padding:14px;font-weight:700;font-size:1.05rem}
+.kirim:disabled{opacity:.6;cursor:wait}
+.galat{color:var(--merah);font-size:.88rem;margin-top:6px;display:none}
+.salah .galat{display:block}
+.salah input,.salah select,.salah textarea{border-color:var(--merah)}
+#pesan{display:none;padding:12px 14px;border-radius:8px;margin-bottom:14px}
+#pesan.err{display:block;background:#fef3f2;border:1px solid #fecdca;color:var(--merah)}
+#selesai{display:none;text-align:center}
+#selesai h2{color:var(--hijau);margin-top:4px}
+[hidden]{display:none!important}
+#namaLain{margin-top:10px}
+select:disabled{background:#f6f1f1;color:var(--redup)}
+</style>
+</head>
+<body>
+<header class="atas"><div class="in"><span><b>BPK PKK KAJ</b> · Persetujuan Data</span></div></header>
+<main>
+<div class="kartu kop">
+<div class="banner"><img src="../logo-fkpm.png?v=4" alt="Logo FKPM BPK PKK KAJ" width="260" height="360"><img src="../logo-fkpp.png?v=4" alt="Logo FKPP BPK PKK KAJ" width="260" height="360"></div>
+<p class="gk">Formulir Persetujuan-1</p>
+<h1>Data Pewarta &amp; Pengajar</h1>
+</div>
+<div id="pesan" role="alert"></div>
+
+<form id="f" novalidate>
+<div class="kartu info">Formulir ini meminta persetujuan Anda tentang data apa saja yang boleh dicantumkan di data pewarta &amp; pengajar pada aplikasi infoBPK. Tanda <span class="wajib">*</span> berarti wajib diisi.</div>
+
+<div class="kartu" id="b1">
+<label class="judul" for="pd"><span class="no">1.</span> Perutusan dari PDPKK / Komkat / Perduki <span class="wajib">*</span></label>
+<select id="pd" name="pd" required><option value="">— Pilih —</option></select>
+<div class="galat">Silakan pilih PDPKK / Komkat / Perduki.</div>
+</div>
+
+<div class="kartu" id="b2">
+<label class="judul" for="namaPilih"><span class="no">2.</span> Nama Anda <span class="wajib">*</span></label>
+<p class="ket">Pilih nama Anda dari daftar. Kalau nama Anda tidak ada, pilih <em>“Nama saya tidak ada di daftar”</em> lalu tulis nama Anda.</p>
+<select id="namaPilih" name="namaPilih" disabled><option value="">— Pilih perutusan dulu (no. 1) —</option></select>
+<input type="text" id="namaLain" name="namaLain" autocomplete="name" maxlength="120" placeholder="Tulis nama lengkap Anda" aria-label="Nama Anda (tulis sendiri)" hidden>
+<div class="galat">Nama wajib dipilih atau diisi.</div>
+</div>
+
+<div class="kartu" id="b3">
+<fieldset>
+<legend><span class="no">3.</span> Apakah Anda mengizinkan BPK PKK KAJ mencantumkan dan mempublikasikan alamat media sosial, email &amp; foto Anda di data pewarta &amp; pengajar di aplikasi infoBPK? <span class="wajib">*</span></legend>
+<div class="pilihan">
+<label><input type="radio" name="izin_publik" value="ya" required> Ya</label>
+<label><input type="radio" name="izin_publik" value="tidak"> Tidak</label>
+</div>
+<div class="galat">Silakan pilih Ya atau Tidak.</div>
+</fieldset>
+</div>
+
+<div id="lanjutanPublik" hidden>
+<div class="kartu" id="b4">
+<label class="judul" for="sosmed0"><span class="no">4.</span> Alamat media sosial <span class="wajib">*</span></label>
+<p class="ket">Boleh lebih dari satu, misalnya Instagram, Facebook, TikTok, atau YouTube.</p>
+<div id="daftarSosmed"></div>
+<button type="button" class="kecil" id="tambahSosmed">+ Tambah media sosial</button>
+<div class="galat">Isi minimal satu alamat media sosial.</div>
+</div>
+
+<div class="kartu" id="b5">
+<label class="judul" for="email"><span class="no">5.</span> Alamat email <span class="wajib">*</span></label>
+<input type="email" id="email" name="email" autocomplete="email" maxlength="200">
+<div class="galat">Email wajib diisi dengan format yang benar.</div>
+</div>
+</div>
+
+<div class="kartu" id="b6">
+<fieldset>
+<legend><span class="no" id="no6">6.</span> Apakah Anda mengizinkan BPK PKK KAJ mencantumkan usia &amp; nomor HP Anda dan mempublikasikannya <strong>HANYA</strong> kepada koordinator/seksi pewartaan PD di aplikasi infoBPK? <span class="wajib">*</span></legend>
+<div class="pilihan">
+<label><input type="radio" name="izin_koordinator" value="ya" required> Ya</label>
+<label><input type="radio" name="izin_koordinator" value="tidak"> Tidak</label>
+</div>
+<div class="galat">Silakan pilih Ya atau Tidak.</div>
+</fieldset>
+</div>
+
+<button type="submit" class="kirim" id="kirim">Kirim</button>
+</form>
+
+<div class="kartu" id="tutup" hidden style="text-align:center">
+<h2 style="margin-top:4px">Formulir sudah ditutup</h2>
+<p>Terima kasih atas perhatian Anda. Formulir ini sedang tidak menerima jawaban.</p>
+</div>
+
+<div class="kartu" id="selesai">
+<h2>Terima kasih!</h2>
+<p>Jawaban Anda sudah kami terima.</p>
+<button type="button" class="kecil" id="lagi">Isi formulir lagi</button>
+</div>
+</main>
+
+<!-- Daftar PD: tab "6. Data PD" Sheet "Tim FKPP_Data 2026_061" (sama dengan formulir utama) + Mayo & Soundbless (Komunitas). -->
+<script id="data-pd" type="application/json">[["DEKENAT PUSAT", ["Hati Kudus (Kramat)", "Kristus Raja (Pejompongan)", "St. Theresia - Malam (Menteng)", "Marcella St. Theresia - Pagi (Menteng)", "St. Ignatius Loyola (Jalan Malang)", "St. Maria Diangkat ke Surga (Katedral)", "St. Paskalis - Malam (Cempaka Putih)", "St. Faustina - Pagi (Cempaka Putih)"]], ["DEKENAT UTARA", ["St. Fransiskus Xaverius (Tanjung Priok)", "Golgota Stella Maris (Pluit)", "Haleluya St. Lukas (Sunter)", "Salib Suci (Cilincing)", "St. Alfonsus (Pademangan)", "St. Yakobus (Malam) (Kelapa Gading)", "St. Yakobus (Pagi) (Kelapa Gading)", "St. Yakobus (Lansia) (Kelapa Gading)", "Don Bosco (Danau Sunter)", "Regina Caeli (Pantai Indah Kapuk)"]], ["DEKENAT SELATAN", ["Gema Cinta St. Fransiskus Asisi (Tebet)", "Gratia Plena (Malam) (Blok Q)", "Keluarga Kudus (Pasar Minggu)", "Ratu Rosari (Jagakarsa)", "Sedes Sapientiae (Pagi) (Blok Q)", "St. Stefanus (Malam) (Cilandak)", "St. Stefanus (Pagi) (Cilandak)", "St. Yohanes Penginjil (Blok B)"]], ["DEKENAT TIMUR", ["Maria Bunda Penolong Abadi (Malam) (Rawamangun)", "Maria Bunda Pemersatu (Pagi) (Rawamangun)", "Sabda Allah St. Yoseph (Matraman)", "St. Aloysius Gonzaga (Cijantung)", "St. Anna (Duren Sawit)", "St. Gabriel (Pulo Gebang)", "St. Robertus Bellarminus (Cililitan)", "Duc in Altum (Cilangkap)", "St. Antonius Padua (Bidaracina)", "St. Bonaventura (Pulomas)"]], ["DEKENAT BARAT I", ["Bunda Hati Kudus (Kemakmuran)", "Damai Kristus (Kampung Duri)", "Kristus Salvator (Malam) (Slipi)", "Kristus Salvator (Pagi) (Slipi)", "Maria Bunda Perantara (Cideng)", "St. Maria De Fatima (Toasebio)", "St. Petrus & Paulus (Mangga Besar)"]], ["DEKENAT BARAT II", ["Bethlehem (Bojong Indah)", "Maria Bunda Karmel (Tomang)", "Maria Kusuma Karmel (Meruya)", "Maria Mater Carmeli (Tomang)", "St. Maria Imakulata (Kalideres)", "St. Fransiskus Asisi (Tomang)", "St. Andreas (Kedoya)", "St. Kristoforus (Grogol)", "St. Matias Rasul (Kosambi Baru)", "St. Philipus Rasul (Kapuk)", "St. Thomas Rasul (Bojong Indah)", "Trinitas (Cengkareng)"]], ["DEKENAT BEKASI", ["Kalvari (Lubang Buaya)", "St. Albertus (Harapan Indah)", "St. Arnoldus Janssen (Bekasi)", "St. Bartolomeus (Taman Galaxi)", "St. Clara (Bekasi Utara)", "St. Leo Agung (Jatiwaringin)", "Ibu Teresa (Cikarang)", "St. Yohanes Salib (Kampung Sawah)", "Sinar Sabda Allah (Kranji)", "St. Stanislaus Kostka (Kranggan)"]], ["DEKENAT TANGERANG-1", ["St. Agustinus (Karawaci)", "St. Bernadet (Pinang)", "St. Helena (Curug)", "St. Odilia (Citra Raya)", "St. Perawan Maria Tak Bernoda (Tangerang)", "St. Gregorius Agung (Kotabumi)", "PW Brigita (Suvarna)", "Yoselina (Pinang)"]], ["DEKENAT TANGERANG-2", ["Rasul Barnabas (Pamulang)", "St. Laurensius (Alam Sutera)", "St. Maria Regina (Bintaro Jaya)", "St. Matius Penginjil (Bintaro)", "St. Monica (Serpong)", "St. Nikodemus (Ciputat)", "Beatus Sum (Villa Melati Mas)"]], ["Komunitas", ["Amazing Grace (Komunitas)", "Efata (Komunitas)", "Fons Vitae (Komunitas)", "Gratia (Komunitas)", "Kairos (Komunitas)", "Keluarga Kasih Yesus (Komunitas)", "Keluarga Kudus Allah (Komunitas)", "Project 37 (Komunitas)", "Bintang Efrata (Komunitas)", "Familia Benedicta (Komunitas)", "St. Thomas (Komunitas)", "Mayo (Komunitas)", "Soundbless (Komunitas)"]], ["Kategorial", ["Emanuel - Pluit (Kategorial)", "Gloria (Kategorial)", "St. Lukas (Medis) (Kategorial)", "Mateo Ricci (Kategorial)", "Elizabeth Ministry (Kategorial)"]], ["Perduki", ["Perduki Chapter Barat", "Perduki Chapter Bekasi", "Perduki Chapter Profesional Muda", "Perduki Chapter Pusat", "Perduki Chapter Selatan 1", "Perduki Chapter Selatan 2", "Perduki Chapter Tangerang", "Perduki Chapter Timur", "Perduki Chapter Utara 1", "Perduki Chapter Utara 2"]]]</script>
+<!-- Nama pewarta & pengajar per PD: dari halaman Pewarta Info-BPK (data 18 Des 2026, 18.37 WIB). -->
+<script id="data-nama" type="application/json">{"St. Thomas (Komunitas)": ["Adeline Riady", "Agustinus Hermawan", "Ali Setianegara", "Aloysius Sofyan", "Andrias Avillinus Hero", "Awi Chris Biantoro", "Chara Matisse Po", "Devi Shanny", "dr Juanli", "Eka Pratama Firgo", "Elfridus Ludony", "Elisabeth Angela Pin Pin", "Eric Bogananta", "Eugenia Fransisca Juwana", "FX. Charles Chai", "GG Muliani Dihardjo Kurniadi", "Greeny Dewayanti", "Greta Regina Jeanny Tan", "Hari Ongko", "Harry Widjaja", "Henny Yulianti", "Ignatius Popo Kosim", "Irena Herdianto", "Irene Purwito", "Irene Sheilla Haryjanto", "Krisnanda Andhika Svara", "Kurniati Phan", "Laurencia Shella", "Limeyati Lawoto", "Lindawati Pielaat", "Marcellinus John Purnomo Budihardjo", "Marcus Brotoatmodjo", "Maria Anastasia Danny Suhadi - Cun Wahono", "Monica Lenny Silvia", "Naniek Kardjono", "Rita Wijaya", "Rosari Ananta", "Silvia Tjandra", "Suhanti", "Teresa Maria Ineke Turangan", "Titin Muliana Tjakra", "Yasintha Grace Yanuar"], "Perduki Chapter Utara 1": ["Adriani Dewi Anggraini", "Elisabeth Elisa Satrini", "FX Alyar Winataatmadja", "Rommy Susanto", "Rosalina", "Theresia Engela Bertha Isodora Linda Jamin", "Thomas Juswanto Prananto"], "St. Yakobus (Malam) (Kelapa Gading)": ["AF. Agus Susanto", "Antonius Bambang Gunawan", "George Ancelo Ganda", "Laurentia Herlina Setyawati", "Maria Fransiska Pebbiyanti Rachman", "Petrus Stefanus Audie Hadiwidjaja", "Raymond Tanaya", "Vinsensius Chandra", "Yosephine Fientje Indradjaja"], "St. Maria Imakulata (Kalideres)": ["AF. Leonardy", "Agustinus Pontoh", "Andreas Faizal Tjokro", "Brigita Herlina Hidajat", "D.S. Andriyanto", "Reiner Rahardja", "Rosalia Oniwati Tania Susanto - Sianny", "Yulius Hendrik"], "St. Monica (Serpong)": ["Agatha Eva Leonita", "Bernardus Raidjonan Rajadi"], "St. Matius Penginjil (Bintaro)": ["Agustinus Hendro Sudianto", "Antonius Ekahananta", "Helen Gunawan", "JM Heru Hendradinata", "Lilik Krisiawati", "Lisna G. Arifin"], "St. Perawan Maria Tak Bernoda (Tangerang)": ["Agustinus Istar", "Michael Indra Triyadi Arifin"], "Mayo (Komunitas)": ["Agustinus Reinard Winardi", "Alexandre Gerardo - Ardo", "Aloysius Ronald Suryanto", "Andreas Halim", "Antonius Mulyadi", "Daniel Hadi", "Denny Setiawan", "Felisia Yoshe", "Gou Adhitya", "Immanuel Budianto", "Ivan Yuwono", "Merlin Wijaya", "Merywati Tjhin", "Patricia Hasni", "Rio Indrawan", "Sugiono - Yayaw", "Vyra Nathasia", "Yudhi Purwono"], "St. Agustinus (Karawaci)": ["Alberta", "Johanes Teddy Ekayady", "Maria Meigawati Liem"], "Perduki Chapter Tangerang": ["Albertus Karel Wunardi"], "St. Laurensius (Alam Sutera)": ["Alex Rinaldi Hermawan", "Eddie Soerjanto", "Edward Christovani", "FD Henny Dwi Widyasari", "Ivan Hidayat", "Lily Surgawati", "Nio Meina Indrawati", "Novita Hamdan", "Prihandana Prasetiawan - Han Han"], "St. Helena (Curug)": ["Alexander Kartono Taslim", "Julia Tedjaindra", "Rosa Lindawati", "Standy Setiadi", "William Oswald Bustam"], "Efata (Komunitas)": ["Alexander Verdiandi", "Antonius Laba", "David Eko Yuwono", "Edwin Manopo", "Ferry Lubis", "Melki Pangaribuan (Melki)", "Pius Albert Soetiono Soetantio", "Stefani Mursia Suryadinata"], "Sinar Sabda Allah (Kranji)": ["Alfonsa Suhartini Tjokrowinoto", "Pieter Tutupolij", "Willem Robertus Juwono", "Yulia Herlina"], "Gratia (Komunitas)": ["Aloysius Maria Jasin", "Anita Rusly", "Bernardus Billy Hariyanto", "Berthalia Betty Berlian", "Caecilia Darmaseputra", "Cynthia Geuther", "Emnyjune C. Simatupang", "Gunawan HP", "Hengky Sumarli", "Joanita Sluiters", "Joppy Joseph Taroreh", "Liliana Tiena Yustika", "Luciana Tanian", "Ratna Indriati", "Reinardus Eski", "Stephanus Franky Leander", "Theodorus", "Yolanda Taroreh", "Yustina Yani", "Yvonne Elizabeth Taroreh"], "Gratia Plena (Malam) (Blok Q)": ["Anastasia Dwi Setyorini (Arini)", "Dena Sukianto", "Maria Athanasia Ratna Ariani"], "St. Clara (Bekasi Utara)": ["Anastasia Endang Haryati"], "Mateo Ricci (Kategorial)": ["Anastasia Willia"], "St. Antonius Padua (Bidaracina)": ["Anastasia Yani", "FX Alex Yuniarto", "Ignatius Rudi Susanto Prasetijo", "Linda Maramis"], "St. Bartolomeus (Taman Galaxi)": ["Andreas Benediktus Gunawan Widodo", "Fransiskus de Sales Handiono", "Maria Monica Emmy Sriharjanti"], "Project 37 (Komunitas)": ["Andrew Tjengharwidjaja", "Antonius Woda", "Christian Muliadi", "Ellena Valencia", "Ferdie Soethiono", "Fidelia L. Linawati", "Gabriela Marcia", "Gery Hartono", "Jeffri Roberto Dalla", "Matias Dani", "Roy Avis", "Try Sulysto"], "Amazing Grace (Komunitas)": ["Andriani Dwi Jayanti", "Benedictus Petrus Benny Dwi Nugroho", "Benyamin Ratu", "Fransisca Christina Arifin", "Henry Kambey", "Johanna Kaspar", "Leonardo Effendy - Cun Cun", "Lukman Citra Sentosa", "Maria Nathania Franzeska Permana - Ika", "Mario Fabianus Susanto", "Meriani", "Mikhael Ignasios Bernard", "Natalia Dewi", "Puk Hengki", "Rudy Theios", "Stephanie Nathalia", "Teresa Aurora Kartika Desicahya", "Vinsencia Iskandar", "Yohanes Sunaryo"], "Yoselina (Pinang)": ["Angela Merici Yuny", "Denny Suliawan", "Erni Setiawati", "Olivia Karmelia", "Vincentius Yudi Suyanto"], "Emanuel - Pluit (Kategorial)": ["Anita Sutandi", "Bernadet Edith Arijani Witoha", "Bernadeth Ladyana Oscar", "Christophorus Charlys", "Claudia Muliawan", "Elvin Suryawijaya", "Finda Yofa", "Frans Albert Siman", "Hendry Bhuana", "Joseph Joemardy Masri", "Maria Magdalena Loveily Edati", "Maria Vianata Wedya"], "St. Stefanus (Pagi) (Cilandak)": ["Antonius Anwar Harianto", "Ignatius Andreas Wibowo", "Lucia Maria Lenny Anwar"], "St. Kristoforus (Grogol)": ["Arnoldus Jansen Jimly", "Bernadette Selvya Wiranto", "Jeanice Audry Evilia"], "St. Aloysius Gonzaga (Cijantung)": ["Berman Ali"], "Maria Kusuma Karmel (Meruya)": ["Bernardus Endang Lee", "David Tan", "Elisabeth Chia", "Fanny Rahmasari", "Herlina Theresia", "HM. Rika Wirja", "Ignatia Bernadette Maringka - Atje", "Irene Tedjaindra", "Jenny Tan", "Koleta Innawati Kepartono", "Maria Immaculata Yosephine - Irma", "Patrick Moniaga", "Robert Budiarto", "Steven Hardiyanto Liem", "Theresia Nursaida Sitinjak", "Winny Harianto"], "Ibu Teresa (Cikarang)": ["Brian Nouwen Hermawan", "Maria Yessy Hadi", "Yohanes Fransiskus Octavianus"], "Perduki Chapter Barat": ["Buana Wang Wijaya", "Dawidju Widjaja", "Timotius Ho", "Yacintha Kristina Roesli"], "Maria Bunda Karmel (Tomang)": ["C. Sri Haryani - Lanny Polla", "Eka Wong", "Fransisca Romana Yenny", "FX Hiu Kurniawan", "Haryanto Onggodiputra", "Katarina Lisa Tantoso Djohan", "Luciana Kurniawan", "PA. Harry Karnadi", "Stephanus Tumbelaka", "Theresia Lenny Kuswanto", "Veronica Caecilia Nancy Kurniadi"], "St. Matias Rasul (Kosambi Baru)": ["Cecilia Novalasa Bungakarna", "Leslie Arief", "Margaretha Fidi", "Timoteus Teddy Kusnadi"], "Soundbless (Komunitas)": ["Chandera Alberti - Abel", "Gervasius Irwan Sulistyawan", "Hilda Guinda Sigho", "Sandra Louise"], "Keluarga Kudus (Pasar Minggu)": ["Christin Yayuk Roes Soemarno", "Hedwig Merry Pandean", "Lily Mamoto", "Margaretha Sinuraya", "Veronica Lily Tjitra"], "St. Thomas Rasul (Bojong Indah)": ["Cynthia Theresia Buniardi", "Diana Ningsih", "Fatolly Panarto", "Lucy Tjahjadi", "Maria Allend", "Maria M. Meidty Latupeirissa", "Maria Magdalena Mako", "Maria Retna Kartikarini", "Melinda Kalianda", "Thomas Hanidjaja"], "St. Andreas (Kedoya)": ["Darhan Wirawan", "Elvindes Kapitsa", "Erwin Lesmana", "Ester Sutirto", "Felix Ali Chendra", "George Willy", "Hendra Sebastian", "Hendrikus Hendry Yoga", "Hendro Ong", "Josep Asnan", "Kodrat Wahyudi", "Mario Fabianus Salim", "Martha Maria Sri Wahyuni", "Michael Herimanto", "Noviantin Basri", "Ratna Nirmala M", "Sally Asnan", "Stefanus Sugiarto", "Tjanoko Heru", "Yohanes Edison Jingga"], "St. Odilia (Citra Raya)": ["Davy Sandjojo Adji", "Slamet Hendrikus"], "St. Maria Regina (Bintaro Jaya)": ["Diana Salindeho", "Maria Supit"], "St. Arnoldus Janssen (Bekasi)": ["Dodik M. Adam", "Fransiska Xaveria Renwarin", "Frumentius Binner Simanjuntak", "Mardeliana Hutagaol", "Maria Anastasia Linar Sihombing"], "Duc in Altum (Cilangkap)": ["Dominikus Dolet", "Fernandez"], "Ratu Rosari (Jagakarsa)": ["Donny Johan V. Mumeckh"], "Don Bosco (Danau Sunter)": ["Donny Silvian", "Gabriela Lemmy Agatha", "Gertrude Kariyati Kuswandi", "Leny Muljo", "Martinus Muljo Santoso", "Matthew Theodore", "Sebastianus Soemitro Tedjokusumo"], "Elizabeth Ministry (Kategorial)": ["dr. Daniel Atmaja", "Irene Purnomo", "Janny Muliana", "Liana J. Talar", "Lim Sioe Kong", "Maria Immaculata Sri Wendah", "Natalia Lanny", "Stefan Purnama Jayaputra", "Threes Tresnawati Muliadi"], "St. Lukas (Medis) (Kategorial)": ["dr.Helena Dharsana", "Francisca Tai - Mei Ling", "Ridwan Sutyadi", "Yustizia Elisa Sagita"], "Kairos (Komunitas)": ["Efie Theresia", "Elisabeth Pertiwi - Dewi", "Fransiska Ana Dewi", "Ignatius Harry Sandjaja", "Lucy Sutanto", "M.I. Juliawati SP", "Maria Harjono", "Marlina Chairul Tjhoea", "MC. Chandrawati S.", "Mulyati Suganda - Kiki", "Ng Yenni", "Robert Madeng", "Roswinta Sakti", "Rudy Tjuatja", "Sriratnawati", "Theresia Djuli Quaasalmy", "Thomas Herman Wirawan", "Tony Chen - Antonius Junianto", "Widayatri Sekka Udaranti", "Yuliana Lisnawarti"], "St. Nikodemus (Ciputat)": ["Eko Nuryanto"], "Haleluya St. Lukas (Sunter)": ["Elis Asni", "Mirna Kartono", "Tony Tandra"], "Gloria (Kategorial)": ["Endie Rahardja", "Mady Widodo"], "St. Bonaventura (Pulomas)": ["Ernest Abraham Suryadipradja", "J. Jenny Furyani W", "Olivera Wijaya", "Rusmendi Lumban Gaol"], "Sedes Sapientiae (Pagi) (Blok Q)": ["Esther Kandou", "Jessicha F. Kwok", "Meike Clasina Lolong"], "St. Bernadet (Pinang)": ["FA. Husin Soekinto", "Ignasius Trisno Kambali", "Thomas Suraya"], "Bethlehem (Bojong Indah)": ["Flora Chrisantie", "Fransisca Septy Mellia", "Fransiscus Edi Susilo", "Hidayat Pandi", "Irene Julia Ninik", "Yohanes Baptista Iwan Suprawira"], "St. Robertus Bellarminus (Cililitan)": ["Florentina E. Gunartoyo", "Veronica Effeta Gunartoyo"], "St. Yohanes Penginjil (Blok B)": ["Francisca Irma Laksmana", "Mariana Yenny Pantouw", "Yasinta Heryati Maria - Sinta Soerio"], "Bunda Hati Kudus (Kemakmuran)": ["Giovani Indra Hermijanto"], "St. Albertus (Harapan Indah)": ["Gregorius Septianus Hermanto", "Jeslyn", "Tonny Amanudin"], "Perduki Chapter Selatan 1": ["Gregorius Sutikno", "Helena Rahayu - Yayuk", "Johanes Djoni Murwanto (Djoni)", "Jootje Joseph Wungkana", "Klemens Rahardja", "Parti Bugiyani (Titut)", "R.B. Robby Jonosewojo"], "St. Yohanes Salib (Kampung Sawah)": ["Gumpar Gerhard Hutahaean", "Soleman Setuju"], "Perduki Chapter Bekasi": ["Gunawan Sutiyawan", "Stefanus Suwanto - Dodo"], "Golgota Stella Maris (Pluit)": ["Hansen Khoe", "Rosalina Novita"], "St. Petrus & Paulus (Mangga Besar)": ["Ignatia Susan"], "St. Leo Agung (Jatiwaringin)": ["Ignatius Eko Djoko Purwanto", "Wiwien Pangalila"], "St. Stefanus (Malam) (Cilandak)": ["Ina Anastasia", "Petrus Pintor Marpaung", "Silvia Tika"], "Salib Suci (Cilincing)": ["Isodorus Dedy"], "Perduki Chapter Selatan 2": ["Josie Hartini Sulistyo", "Stevanus Tianadi"], "St. Ignatius Loyola (Jalan Malang)": ["Lay Charlie", "Matias Ignatius Susanto", "Th. Meylianny"], "Damai Kristus (Kampung Duri)": ["Linda Valentina Budiman", "Thomas Sulasbi"], "Fons Vitae (Komunitas)": ["M. Regina Emmy Hutabarat"], "St. Anna (Duren Sawit)": ["M. Th. Inge Aryanti Pryana", "Maria Margareth Irma Hoesan", "Natalia Herliana", "Sandrawaty Djuanda"], "Trinitas (Cengkareng)": ["Margaretha Maria Suwanti", "Paulus Alex Tengganus"], "Perduki Chapter Pusat": ["Maria Theresia Emmy"], "Sabda Allah St. Yoseph (Matraman)": ["Pankrasius Niksan"], "St. Gabriel (Pulo Gebang)": ["Patricia Geolanna Mok", "Prajogi Sadikin"], "Rasul Barnabas (Pamulang)": ["Regina Suban Kuma"], "St. Maria Diangkat ke Surga (Katedral)": ["Rikardus Riolo"], "Familia Benedicta (Komunitas)": ["Sonny Wijaya"], "St. Theresia - Malam (Menteng)": ["Stanislaus Adrian", "Susanti Kusuma", "Yovita Wijaya"], "St. Alfonsus (Pademangan)": ["Stefani Sandra Carolina Wibowo"], "Hati Kudus (Kramat)": ["Stefanus Oey"], "St. Fransiskus Xaverius (Tanjung Priok)": ["Theresia Lim Sui Leng", "Thomas Tahir"], "Maria Bunda Pemersatu (Pagi) (Rawamangun)": ["Threes Barlhi"], "Maria Bunda Penolong Abadi (Malam) (Rawamangun)": ["Toni Siscus"], "Keluarga Kudus Allah (Komunitas)": ["Welly Alfons Rossall"]}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var LAIN='__lain__';
+  var f=$('#f'), pd=$('#pd'), namaPilih=$('#namaPilih'), namaLain=$('#namaLain'), lanjutP=$('#lanjutanPublik'), pesan=$('#pesan');
+  var NAMA=JSON.parse($('#data-nama').textContent);
+  // No. 1: daftar PD
+  JSON.parse($('#data-pd').textContent).forEach(function(g){
+    var og=document.createElement('optgroup'); og.label=g[0];
+    g[1].forEach(function(n){var o=document.createElement('option'); o.value=n; o.textContent=n; og.appendChild(o);});
+    pd.appendChild(og);
+  });
+  // No. 2: daftar nama sesuai perutusan
+  function opsi(v,t){var o=document.createElement('option'); o.value=v; o.textContent=t; return o;}
+  function isiNama(){
+    namaPilih.innerHTML=''; namaLain.value=''; namaLain.hidden=true;
+    if(!pd.value){ namaPilih.appendChild(opsi('','— Pilih perutusan dulu (no. 1) —')); namaPilih.disabled=true; return; }
+    namaPilih.disabled=false;
+    namaPilih.appendChild(opsi('','— Pilih nama —'));
+    (NAMA[pd.value]||[]).forEach(function(n){ namaPilih.appendChild(opsi(n,n)); });
+    namaPilih.appendChild(opsi(LAIN,'Nama saya tidak ada di daftar (tulis sendiri)'));
+  }
+  pd.addEventListener('change',isiNama);
+  namaPilih.addEventListener('change',function(){ namaLain.hidden = namaPilih.value!==LAIN; if(!namaLain.hidden) namaLain.focus(); });
+  function namaDipilih(){ return namaPilih.value===LAIN ? namaLain.value.trim() : namaPilih.value; }
+  // No. 4: media sosial (bisa lebih dari satu)
+  var ds=$('#daftarSosmed');
+  function tambahSosmed(v){
+    var i=ds.children.length, w=document.createElement('div'); w.className='sosmed';
+    var inp=document.createElement('input'); inp.type='text'; inp.setAttribute('maxlength','200');
+    inp.id='sosmed'+i; inp.placeholder='Contoh: @namaanda atau link profil'; inp.value=v||'';
+    w.appendChild(inp);
+    if(i>0){var b=document.createElement('button'); b.type='button'; b.className='hapus'; b.textContent='Hapus'; b.setAttribute('aria-label','Hapus media sosial');
+      b.onclick=function(){w.remove()}; w.appendChild(b);}
+    ds.appendChild(w); return inp;
+  }
+  tambahSosmed();
+  $('#tambahSosmed').onclick=function(){ if(ds.children.length<10) tambahSosmed().focus(); };
+  function nilai(n){var r=f.querySelector('input[name="'+n+'"]:checked'); return r?r.value:'';}
+  // No. 4–5 muncul bila no. 3 = Ya; nomor pertanyaan izin koordinator menyesuaikan (4 atau 6)
+  function aturLanjutan(){ var ya=nilai('izin_publik')==='ya'; lanjutP.hidden=!ya; $('#no6').textContent=(ya?'6.':'4.'); }
+  aturLanjutan();
+  f.addEventListener('change',function(e){ if(e.target.name==='izin_publik') aturLanjutan(); var k=e.target.closest('.kartu'); if(k) k.classList.remove('salah'); });
+  f.addEventListener('input',function(e){ var k=e.target.closest('.kartu'); if(k) k.classList.remove('salah'); });
+
+  function periksa(){
+    var salah=[];
+    function tandai(id,ok){ $('#'+id).classList.toggle('salah',!ok); if(!ok) salah.push(id); }
+    tandai('b1', !!pd.value);
+    tandai('b2', namaDipilih().length>=2);
+    tandai('b3', !!nilai('izin_publik'));
+    if(nilai('izin_publik')==='ya'){
+      tandai('b4', [].some.call(ds.querySelectorAll('input'),function(i){return i.value.trim().length>0}));
+      tandai('b5', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#email').value.trim()));
+    }
+    tandai('b6', !!nilai('izin_koordinator'));
+    return salah;
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); pesan.className=''; pesan.textContent='';
+    var salah=periksa();
+    if(salah.length){ var k=$('#'+salah[0]); k.scrollIntoView({behavior:'smooth',block:'center'}); var i=k.querySelector('input:not([hidden]),select,textarea'); if(i) i.focus({preventScroll:true}); return; }
+    var publikYa=nilai('izin_publik')==='ya';
+    var sos=[].map.call(ds.querySelectorAll('input'),function(i){return i.value.trim()}).filter(Boolean);
+    var data={
+      nama:namaDipilih(),
+      nama_di_daftar: namaPilih.value!==LAIN,
+      pd:pd.value,
+      izin_publik:publikYa,
+      sosmed: publikYa && sos.length ? sos : null,
+      email: publikYa ? $('#email').value.trim() : null,
+      izin_koordinator: nilai('izin_koordinator')==='ya'
+    };
+    var c=window.FORM_SUPABASE||{};
+    if(!window.supabase||!c.SUPABASE_URL||!c.SUPABASE_KEY){ pesan.className='err'; pesan.textContent='Formulir belum tersambung ke database. Mohon hubungi admin.'; window.scrollTo(0,0); return; }
+    var btn=$('#kirim'); btn.disabled=true; btn.textContent='Mengirim…';
+    var sb=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY,{auth:{persistSession:false}});
+    sb.from(c.TABEL).insert(data).then(function(r){
+        btn.disabled=false; btn.textContent='Kirim';
+        if(r.error && (r.error.code==='42501' || /row-level security/i.test(r.error.message||''))){ tampilTutup(); return; }
+        if(r.error){ pesan.className='err'; pesan.textContent='Maaf, jawaban belum terkirim. Periksa koneksi internet lalu coba lagi.'; window.scrollTo(0,0); console.error(r.error); return; }
+        f.style.display='none'; $('#selesai').style.display='block'; window.scrollTo(0,0);
+      }, function(err){
+        btn.disabled=false; btn.textContent='Kirim';
+        pesan.className='err'; pesan.textContent='Maaf, jawaban belum terkirim. Periksa koneksi internet lalu coba lagi.'; window.scrollTo(0,0); console.error(err);
+      });
+  });
+  function tampilTutup(){ f.style.display='none'; $('#selesai').style.display='none'; pesan.className=''; pesan.textContent=''; $('#tutup').hidden=false; window.scrollTo(0,0); }
+  // Buka/tutup formulir: Supabase > pengaturan > persetujuan2_buka (ya/tidak)
+  (function(){
+    var c=window.FORM_SUPABASE||{};
+    if(!window.supabase||!c.SUPABASE_URL||!c.SUPABASE_KEY) return;
+    window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY,{auth:{persistSession:false}})
+      .rpc(c.FUNGSI_BUKA).then(function(r){ if(!r.error && r.data===false) tampilTutup(); }, function(){});
+  })();
+  $('#lagi').onclick=function(){ f.reset(); isiNama(); ds.innerHTML=''; tambahSosmed(); aturLanjutan(); $('#selesai').style.display='none'; f.style.display=''; window.scrollTo(0,0); };
+})();
+</script>
+</body>
+</html>

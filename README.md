@@ -2,13 +2,14 @@
 
 ## 🔗 Link formulir
 
-**https://infobpk.github.io/Persetujuan-FKPMFKPP/**
+| Formulir | Link | Jawaban (Supabase) | Buka/tutup (`pengaturan`) |
+|---|---|---|---|
+| **Persetujuan-1** (baru: nama dipilih dari daftar; tanpa foto, WhatsApp, tanggal lahir) | https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-1/ | `persetujuan_pewarta2_terbaru` | `persetujuan2_buka` |
+| **Persetujuan-2** (lama) | https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-2/ | `persetujuan_pewarta_terbaru` | `persetujuan_buka` |
 
-Bagikan link ini kepada pewarta & pengajar.
+Link lama tanpa nomor (https://infobpk.github.io/Persetujuan-FKPMFKPP/) otomatis dialihkan ke Persetujuan-2.
 
-**Versi 2:** https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-2/ (nama dipilih dari daftar sesuai perutusan; tanpa foto, WhatsApp, tanggal lahir). Jawabannya di tabel `persetujuan_pewarta2` / `persetujuan_pewarta2_terbaru`; buka/tutup lewat `pengaturan` baris `persetujuan2_buka`.
-
-## Buka / tutup formulir
+## Buka / tutup formulir Persetujuan-2
 
 **Cara mudah (tombol):** buka https://infobpk.github.io/Info-BPK/member/admin/, masuk dengan akun admin,
 lalu di kartu **Formulir Persetujuan Data** klik **Tutup formulir** / **Buka formulir**.
@@ -33,7 +34,9 @@ Jawaban tidak bisa dibaca dari situs. Pengunjung hanya bisa mengirim.
 
 | File | Gunanya |
 |---|---|
-| `index.html` | Halaman formulir. Daftar PDPKK / Komkat / Perduki diambil dari tab "6. Data PD" (17 Des 2026). |
+| `index.html` | Pengalih ke `formulir-2/`. |
+| `formulir-2/index.html` | Halaman formulir Persetujuan-2. Daftar PDPKK / Komkat / Perduki diambil dari tab "6. Data PD" (17 Des 2026). |
+| `formulir-1/` | Formulir Persetujuan-1 (halaman, `config.js`, `setup-supabase.sql`). |
 | `config.js` | Alamat & kunci publik Supabase (InfoBPKPKKKAJ). |
 | `setup-supabase.sql` | Pembuat tabel jawaban. Sudah dijalankan, tidak perlu diulang. |
 | `logo-fkpm.png`, `logo-fkpp.png`, `favicon*.png`, `apple-touch-icon.png` | Logo FKPM & FKPP, ikon. |

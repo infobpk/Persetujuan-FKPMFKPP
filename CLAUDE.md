@@ -7,11 +7,12 @@ Kondisi per **17 Des 2026**.
 
 ## Ringkasan
 
-- Link formulir: **https://infobpk.github.io/Persetujuan-FKPMFKPP/** (GitHub Pages, branch `main`, folder root).
+- **Link (sejak 19 Des 2026):** Persetujuan-1 (formulir baru) = `formulir-1/`, Persetujuan-2 (formulir lama) = `formulir-2/`.
+  `index.html` di root hanya **mengalihkan** ke `formulir-2/` (link lama tanpa nomor sudah terlanjur dibagikan). GitHub Pages, branch `main`.
 - Repo publik `infobpk/Persetujuan-FKPMFKPP`. Formulir ini **terpisah** dari situs Info-BPK (jangan ditaruh di Halaman Utama Info-BPK; pengguna sudah meminta begitu).
 - Jawaban disimpan di Supabase proyek **InfoBPKPKKKAJ** (ref `tzkwrtjqnqgaowxfomvb`), **bukan** proyek terpisah
   (paket gratis Supabase membatasi jumlah proyek).
-- File: `index.html` (halaman + daftar PD), `config.js` (URL & publishable key InfoBPKPKKKAJ), `setup-supabase.sql`
+- File: `formulir-2/index.html` (formulir lama: halaman + daftar PD; memakai `../config.js` & logo di root), `config.js` (URL & publishable key InfoBPKPKKKAJ), `setup-supabase.sql`
   (riwayat SQL, sudah dijalankan semua), `logo-fkpm.png`, `logo-fkpp.png`, favicon.
 
 ## Aturan
@@ -19,18 +20,18 @@ Kondisi per **17 Des 2026**.
 1. Repo publik: **jangan** taruh data pribadi (jawaban, nomor HP, tanggal lahir) di repo.
 2. **Jangan** pakai/minta `service_role`/secret key. `config.js` hanya berisi publishable key.
 3. Jangan minta atau menuliskan kata sandi di chat.
-4. Setelah mengubah `index.html`, uji dengan Playwright (lebar 390 & 1366 px, mock `window.supabase`), lalu push ke `main`.
+4. Setelah mengubah halaman formulir, uji dengan Playwright (lebar 390 & 1366 px, mock `window.supabase`), lalu push ke `main`.
    Perubahan tampilan perlu konfirmasi pengguna dulu sebelum push.
 5. Kalau mengganti gambar logo, naikkan `?v=` di tag `<img>` supaya browser memuat versi baru.
 
 ## Isi formulir (keputusan pengguna)
 
 Banner: bilah gelap "BPK PKK KAJ · Persetujuan Data", lalu kartu dengan logo FKPM & FKPP berdampingan (ukuran kecil,
-tinggi ±84–120 px), label "FORMULIR PERSETUJUAN-2" (formulir lama; formulir-2 memakai "-1", keputusan pengguna 19 Des), judul "Data Pewarta & Pengajar". Tidak ada teks "aplikasi infoBPK" di banner.
+tinggi ±84–120 px), label "FORMULIR PERSETUJUAN-2" (formulir lama; formulir-1 memakai "-1", keputusan pengguna 19 Des), judul "Data Pewarta & Pengajar". Tidak ada teks "aplikasi infoBPK" di banner.
 
 1. Nama (wajib)
 2. Perutusan dari PDPKK/Komkat/Perduki (dropdown, wajib). Diambil dari tab "6. Data PD" Sheet
-   "Tim FKPP_Data 2026_061" (id `19GEszf5R7Sh7UygCusHJHq6zex44Cf_UrpMkVmHd_F0`). **OMPKK dan PD Kampus tidak dimasukkan.** Per 19 Des 2026 sama dengan formulir-2 (ada Mayo & Soundbless, tanpa Maria Yoseph).
+   "Tim FKPP_Data 2026_061" (id `19GEszf5R7Sh7UygCusHJHq6zex44Cf_UrpMkVmHd_F0`). **OMPKK dan PD Kampus tidak dimasukkan.** Per 19 Des 2026 sama dengan formulir-1 (ada Mayo & Soundbless, tanpa Maria Yoseph).
    Data ada di blok `<script id="data-pd">` (format `[[kelompok, [nama PD (Paroki)…]], …]`).
 3. Izin publikasi media sosial, email & foto (Ya/Tidak, wajib)
 4. Izin usia & no HP hanya untuk koordinator/seksi pewartaan PD (Ya/Tidak, wajib)
@@ -65,15 +66,15 @@ Supabase → InfoBPKPKKKAJ → Table Editor → `persetujuan_pewarta_terbaru` (E
 (`select … from public.persetujuan_pewarta_terbaru`). Jawaban uji coba "er" (17 Des 16.56) **jangan dihapus**
 sampai pengguna meminta.
 
-## Formulir versi 2 (`formulir-2/`, dibuat 19 Des 2026)
+## Formulir Persetujuan-1 (`formulir-1/`, dibuat 19 Des 2026 sebagai `formulir-2/`, dipindah ke `formulir-1/` hari yang sama)
 
-- Link: **https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-2/**. Salinan formulir utama; formulir utama tetap dipakai.
+- Link: **https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-1/**. Salinan formulir utama; formulir utama tetap dipakai.
 - Urutan: 1 Perutusan (dropdown sama) → 2 Nama (dropdown sesuai perutusan + "Nama saya tidak ada di daftar" → isian) →
   3 Izin publik → 4 Media sosial & 5 Email (muncul & wajib bila 3 = Ya) → 6 Izin koordinator (nomornya jadi 4 bila 3 = Tidak) → Kirim.
   Tidak ada foto, WhatsApp, tanggal lahir, perubahan data.
-- Perutusan no. 1 = daftar formulir utama + **Mayo (Komunitas)** dan **Soundbless (Komunitas)**, tanpa Maria Yoseph (khusus formulir-2; sama dengan tab "6. Data PD" per 19 Des 2026).
+- Perutusan no. 1 = daftar formulir utama + **Mayo (Komunitas)** dan **Soundbless (Komunitas)**, tanpa Maria Yoseph (sama dengan tab "6. Data PD" per 19 Des 2026).
 - Daftar nama (`<script id="data-nama">`): dari data `pewarta` di `Info-BPK/pewarta/index.html`, PD-nya dipetakan ke label
   dropdown no. 1. Nama dari PD Satoq SMI, OMPKK BISA, OMK, PDKKMMC, Efesus MKK, KKY, "PDPKK" tidak terpetakan → mengisi lewat "Nama saya tidak ada di daftar".
   "PDPKK St. Theresia" → St. Theresia - Malam (Menteng); "PDPKK St. Stefanus" → St. Stefanus (Pagi) (Cilandak) (keputusan pengguna 19 Des).
 - Supabase (InfoBPKPKKKAJ): tabel `persetujuan_pewarta2`, view `persetujuan_pewarta2_terbaru`, buka/tutup
-  `pengaturan.persetujuan2_buka` + fungsi `persetujuan2_buka()`. SQL: `formulir-2/setup-supabase.sql`.
+  `pengaturan.persetujuan2_buka` + fungsi `persetujuan2_buka()`. SQL: `formulir-1/setup-supabase.sql`. (Nama tabel tetap berakhiran 2 meski formulirnya Persetujuan-1.)
