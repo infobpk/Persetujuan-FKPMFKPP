@@ -182,3 +182,19 @@ create policy "unggah foto persetujuan" on storage.objects
   with check (bucket_id = 'foto-persetujuan'
               and name ~ '^[0-9a-f-]{36}\.jpg$'
               and public.persetujuan_buka());
+
+-- ---------------------------------------------------------------------------
+-- Versi 6 (19 Des 2026): nama di Supabase disesuaikan dengan nomor formulir. Sudah dijalankan, tidak perlu diulang.
+--   Persetujuan-1 (formulir-1): persetujuan_pewarta1, persetujuan_pewarta1_terbaru, pengaturan persetujuan1_buka, fungsi persetujuan1_buka()
+--   Persetujuan-2 (formulir-2, formulir lama): persetujuan_pewarta2, persetujuan_pewarta2_terbaru, pengaturan persetujuan2_buka
+--   Fungsi persetujuan_buka(), atur_persetujuan(), jumlah_persetujuan() TETAP bernama sama (dipakai tombol admin Info-BPK
+--   dan policy Storage foto), isinya sudah memakai nama baru.
+alter view public.persetujuan_pewarta2_terbaru rename to persetujuan_pewarta1_terbaru;
+alter table public.persetujuan_pewarta2 rename to persetujuan_pewarta1;
+update public.pengaturan set kunci = 'persetujuan1_buka' where kunci = 'persetujuan2_buka';
+-- (fungsi persetujuan1_buka() + policy "kirim formulir" di persetujuan_pewarta1: lihat formulir-1/setup-supabase.sql)
+alter view public.persetujuan_pewarta_terbaru rename to persetujuan_pewarta2_terbaru;
+alter table public.persetujuan_pewarta rename to persetujuan_pewarta2;
+update public.pengaturan set kunci = 'persetujuan2_buka' where kunci = 'persetujuan_buka';
+-- persetujuan_buka(), atur_persetujuan(), jumlah_persetujuan() dibuat ulang dengan kunci 'persetujuan2_buka'
+-- dan tabel public.persetujuan_pewarta2 (isi lain sama dengan Versi 3 & 4).

@@ -8,7 +8,7 @@ Kondisi per **17 Des 2026**.
 ## Ringkasan
 
 - **Link (sejak 19 Des 2026):** Persetujuan-1 (formulir baru) = `formulir-1/`, Persetujuan-2 (formulir lama) = `formulir-2/`.
-  `index.html` di root hanya **mengalihkan** ke `formulir-2/` (link lama tanpa nomor sudah terlanjur dibagikan). GitHub Pages, branch `main`.
+  Link root tanpa nomor **sudah dihapus** atas permintaan pengguna (tidak ada `index.html` di root; root = 404). GitHub Pages, branch `main`.
 - Repo publik `infobpk/Persetujuan-FKPMFKPP`. Formulir ini **terpisah** dari situs Info-BPK (jangan ditaruh di Halaman Utama Info-BPK; pengguna sudah meminta begitu).
 - Jawaban disimpan di Supabase proyek **InfoBPKPKKKAJ** (ref `tzkwrtjqnqgaowxfomvb`), **bukan** proyek terpisah
   (paket gratis Supabase membatasi jumlah proyek).
@@ -46,13 +46,14 @@ tinggi ±84–120 px), label "FORMULIR PERSETUJUAN-2" (formulir lama; formulir-1
 
 ## Supabase (proyek InfoBPKPKKKAJ)
 
-- Tabel `public.persetujuan_pewarta`: kolom `nama, pd, izin_publik, izin_koordinator, sosmed text[], email, whatsapp,
+- Formulir Persetujuan-2 (formulir lama). Sejak 19 Des 2026 nama Supabase memakai nomor (Versi 6 di `setup-supabase.sql`).
+- Tabel `public.persetujuan_pewarta2` (dulu `persetujuan_pewarta`): kolom `nama, pd, izin_publik, izin_koordinator, sosmed text[], email, whatsapp,
   tanggal_lahir, ada_perubahan, perubahan, foto, dikirim`. Check constraint menegakkan aturan wajib/tampil di atas.
   RLS: pengunjung (anon) **hanya boleh insert** (kolom tertentu), tidak bisa membaca.
 - Storage bucket `foto-persetujuan` (privat, maks 2 MB, image/jpeg): anon hanya boleh **insert** (nama `<uuid>.jpg`,
   hanya saat formulir buka). Admin melihat foto di Supabase → Storage → foto-persetujuan.
-- View `public.persetujuan_pewarta_terbaru`: satu baris per nama (jawaban terakhir) + kolom `usia`.
-- Buka/tutup: `public.pengaturan` kunci `persetujuan_buka` (`ya`/`tidak`). Fungsi `persetujuan_buka()` (anon boleh),
+- View `public.persetujuan_pewarta2_terbaru`: satu baris per nama (jawaban terakhir) + kolom `usia`.
+- Buka/tutup: `public.pengaturan` kunci `persetujuan2_buka` (`ya`/`tidak`). Fungsi `persetujuan_buka()` (nama lama dipertahankan) (anon boleh),
   policy insert memakai `with check (persetujuan_buka())`. Halaman memanggil `rpc('persetujuan_buka')` saat dimuat
   dan menampilkan "Formulir sudah ditutup".
 - Tombol buka/tutup untuk admin ada di repo Info-BPK, `member/admin/` (kartu "Formulir Persetujuan Data"),
@@ -62,8 +63,8 @@ tinggi ±84–120 px), label "FORMULIR PERSETUJUAN-2" (formulir lama; formulir-1
 
 ## Melihat jawaban
 
-Supabase → InfoBPKPKKKAJ → Table Editor → `persetujuan_pewarta_terbaru` (Export → CSV). Atau baca lewat SQL
-(`select … from public.persetujuan_pewarta_terbaru`). Jawaban uji coba "er" (17 Des 16.56) **jangan dihapus**
+Supabase → InfoBPKPKKKAJ → Table Editor → `persetujuan_pewarta2_terbaru` (Persetujuan-2) / `persetujuan_pewarta1_terbaru`
+(Persetujuan-1) (Export → CSV). Jawaban uji coba "er" (17 Des 16.56) **jangan dihapus**
 sampai pengguna meminta.
 
 ## Formulir Persetujuan-1 (`formulir-1/`, dibuat 19 Des 2026 sebagai `formulir-2/`, dipindah ke `formulir-1/` hari yang sama)
@@ -76,5 +77,10 @@ sampai pengguna meminta.
 - Daftar nama (`<script id="data-nama">`): dari data `pewarta` di `Info-BPK/pewarta/index.html`, PD-nya dipetakan ke label
   dropdown no. 1. Nama dari PD Satoq SMI, OMPKK BISA, OMK, PDKKMMC, Efesus MKK, KKY, "PDPKK" tidak terpetakan → mengisi lewat "Nama saya tidak ada di daftar".
   "PDPKK St. Theresia" → St. Theresia - Malam (Menteng); "PDPKK St. Stefanus" → St. Stefanus (Pagi) (Cilandak) (keputusan pengguna 19 Des).
-- Supabase (InfoBPKPKKKAJ): tabel `persetujuan_pewarta2`, view `persetujuan_pewarta2_terbaru`, buka/tutup
-  `pengaturan.persetujuan2_buka` + fungsi `persetujuan2_buka()`. SQL: `formulir-1/setup-supabase.sql`. (Nama tabel tetap berakhiran 2 meski formulirnya Persetujuan-1.)
+- Supabase (InfoBPKPKKKAJ): tabel `persetujuan_pewarta1`, view `persetujuan_pewarta1_terbaru`, buka/tutup
+  `pengaturan.persetujuan1_buka` + fungsi `persetujuan1_buka()`. SQL: `formulir-1/setup-supabase.sql`.
+
+## Sementara
+
+- View `public.persetujuan_pewarta` (insert ke `persetujuan_pewarta2`) dibuat 19 Des 2026 agar halaman lama yang masih
+  tersimpan di browser tetap bisa mengirim. Boleh dihapus (`drop view public.persetujuan_pewarta;`) setelah beberapa hari.
