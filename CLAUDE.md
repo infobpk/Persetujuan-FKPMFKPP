@@ -71,8 +71,10 @@ sampai pengguna meminta.
 
 - Link: **https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-1/**. Salinan formulir utama; formulir utama tetap dipakai.
 - Urutan: 1 Perutusan (dropdown sama) → 2 Nama (dropdown sesuai perutusan + "Nama saya tidak ada di daftar" → isian) →
-  3 Izin publik → 4 Media sosial & 5 Email (muncul & wajib bila 3 = Ya) → 6 Izin koordinator (nomornya jadi 4 bila 3 = Tidak) → Kirim.
-  Tidak ada foto, WhatsApp, tanggal lahir, perubahan data.
+  3 Izin publik → 4 Media sosial & 5 Email (muncul & wajib bila 3 = Ya) → 6 Izin koordinator (nomornya jadi 4 bila 3 = Tidak) →
+  7 Nomor HP (WhatsApp) & 8 Tanggal lahir (muncul & wajib bila izin koordinator = Ya; nomor ikut bergeser; 21 Des 2026;
+  kolom `whatsapp` format `62…`, `tanggal_lahir`; view `persetujuan_pewarta1_terbaru` punya `usia`) → Kirim.
+  Tidak ada foto dan perubahan data.
 - Perutusan no. 1 punya pilihan terakhir **"Lainnya (tulis sendiri)"** (21 Des 2026): muncul isian `#pdLain`, teksnya disimpan di kolom `pd`;
   no. 2 langsung jadi isian nama (tanpa daftar). Tidak perlu perubahan SQL (`pd` teks bebas 1–200 huruf).
 - Perutusan no. 1 = daftar formulir utama + **Mayo (Komunitas)** dan **Soundbless (Komunitas)**, tanpa Maria Yoseph (sama dengan tab "6. Data PD" per 19 Des 2026).
