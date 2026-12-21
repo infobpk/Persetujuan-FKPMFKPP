@@ -75,6 +75,8 @@ sampai pengguna meminta.
   7 Nomor HP (WhatsApp) & 8 Tanggal lahir (muncul & wajib bila izin koordinator = Ya; nomor ikut bergeser; 21 Des 2026;
   kolom `whatsapp` format `62…`, `tanggal_lahir`; view `persetujuan_pewarta1_terbaru` punya `usia`) → Kirim.
   Tidak ada foto dan perubahan data.
+- **Usia minimal 20 tahun** (21 Des 2026, permintaan pengguna) di formulir-1 & formulir-2: `#lahir` max = hari ini − 20 tahun,
+  keterangan + pesan galat menyebut tahun lahir; di database constraint `usia_minimal_20` (not valid: jawaban lama tidak diperiksa).
 - Perutusan no. 1 punya pilihan terakhir **"Lainnya (tulis sendiri)"** (21 Des 2026): muncul isian `#pdLain`, teksnya disimpan di kolom `pd`;
   no. 2 langsung jadi isian nama (tanpa daftar). Tidak perlu perubahan SQL (`pd` teks bebas 1–200 huruf).
 - Perutusan no. 1 = daftar formulir utama + **Mayo (Komunitas)** dan **Soundbless (Komunitas)**, tanpa Maria Yoseph (sama dengan tab "6. Data PD" per 19 Des 2026).

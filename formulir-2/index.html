@@ -137,8 +137,9 @@ input[type=file]{font:inherit;max-width:100%}
 
 <div class="kartu" id="b8">
 <label class="judul" for="lahir"><span class="no">9.</span> Tanggal lahir <span class="wajib">*</span></label>
+<p class="ket">Usia minimal 20 tahun. Pastikan <b>tahun lahir</b> sudah benar.</p>
 <input type="date" id="lahir" name="lahir" min="1920-01-01">
-<div class="galat">Tanggal lahir wajib diisi dengan benar.</div>
+<div class="galat">Tanggal lahir belum benar. Usia minimal 20 tahun, periksa kembali tahun lahir Anda.</div>
 </div>
 </div>
 
@@ -188,8 +189,8 @@ input[type=file]{font:inherit;max-width:100%}
     g[1].forEach(function(n){var o=document.createElement('option'); o.value=n; o.textContent=n; og.appendChild(o);});
     pd.appendChild(og);
   });
-  // Batas tanggal lahir: hari ini
-  var t=new Date(); $('#lahir').max=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  // Batas tanggal lahir: usia minimal 20 tahun (lahir paling lambat hari ini 20 tahun lalu)
+  var t=new Date(); $('#lahir').max=(t.getFullYear()-20)+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
   // Media sosial (bisa lebih dari satu)
   var ds=$('#daftarSosmed');
   function tambahSosmed(v){

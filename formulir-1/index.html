@@ -130,8 +130,9 @@ select:disabled{background:#f6f1f1;color:var(--redup)}
 </div>
 <div class="kartu" id="b8">
 <label class="judul" for="lahir"><span class="no" id="no8">8.</span> Tanggal lahir <span class="wajib">*</span></label>
+<p class="ket">Usia minimal 20 tahun. Pastikan <b>tahun lahir</b> sudah benar.</p>
 <input type="date" id="lahir" name="lahir" min="1920-01-01">
-<div class="galat">Tanggal lahir wajib diisi dengan benar.</div>
+<div class="galat">Tanggal lahir belum benar. Usia minimal 20 tahun, periksa kembali tahun lahir Anda.</div>
 </div>
 </div>
 <button type="submit" class="kirim" id="kirim">Kirim</button>
@@ -190,8 +191,8 @@ select:disabled{background:#f6f1f1;color:var(--redup)}
   pd.addEventListener('change',function(){ isiNama(); if(pd.value===LAIN) pdLain.focus(); });
   namaPilih.addEventListener('change',function(){ namaLain.hidden = namaPilih.value!==LAIN; if(!namaLain.hidden) namaLain.focus(); });
   function namaDipilih(){ return namaPilih.value===LAIN ? namaLain.value.trim() : namaPilih.value; }
-  // Batas tanggal lahir: hari ini
-  var t=new Date(); $('#lahir').max=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  // Batas tanggal lahir: usia minimal 20 tahun (lahir paling lambat hari ini 20 tahun lalu)
+  var t=new Date(); $('#lahir').max=(t.getFullYear()-20)+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
   function waBersih(s){ s=(s||'').replace(/[\s\-().]/g,''); if(s.indexOf('+')===0) s=s.slice(1); if(s.indexOf('0')===0) s='62'+s.slice(1); return s; }
   // No. 4: media sosial (bisa lebih dari satu)
   var ds=$('#daftarSosmed');
