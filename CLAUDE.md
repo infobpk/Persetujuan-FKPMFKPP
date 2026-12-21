@@ -81,6 +81,8 @@ sampai pengguna meminta.
   "PDPKK St. Theresia" → St. Theresia - Malam (Menteng); "PDPKK St. Stefanus" → St. Stefanus (Pagi) (Cilandak) (keputusan pengguna 19 Des).
 - Supabase (InfoBPKPKKKAJ): tabel `persetujuan_pewarta1`, view `persetujuan_pewarta1_terbaru`, buka/tutup
   `pengaturan.persetujuan1_buka` + fungsi `persetujuan1_buka()`. SQL: `formulir-1/setup-supabase.sql`.
+- Tombol buka/tutup Persetujuan-1 untuk admin ada di Info-BPK `member/admin/` (kartu "Formulir Persetujuan-1"),
+  memanggil `atur_persetujuan1(p_buka)` dan `jumlah_persetujuan1()` (khusus `member.admin = true`, dibuat 21 Des 2026).
 
 ## Sementara
 
