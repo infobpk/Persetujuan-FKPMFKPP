@@ -52,7 +52,7 @@ button{font:inherit;cursor:pointer;border-radius:8px}
 #selesai{display:none;text-align:center}
 #selesai h2{color:var(--hijau);margin-top:4px}
 [hidden]{display:none!important}
-#namaLain{margin-top:10px}
+#namaLain,#pdLain{margin-top:10px}
 select:disabled{background:#f6f1f1;color:var(--redup)}
 </style>
 </head>
@@ -72,12 +72,13 @@ select:disabled{background:#f6f1f1;color:var(--redup)}
 <div class="kartu" id="b1">
 <label class="judul" for="pd"><span class="no">1.</span> Perutusan dari PDPKK / Komkat / Perduki <span class="wajib">*</span></label>
 <select id="pd" name="pd" required><option value="">— Pilih —</option></select>
-<div class="galat">Silakan pilih PDPKK / Komkat / Perduki.</div>
+<input type="text" id="pdLain" name="pdLain" maxlength="200" placeholder="Tulis perutusan Anda" aria-label="Perutusan (tulis sendiri)" hidden>
+<div class="galat">Silakan pilih atau tulis PDPKK / Komkat / Perduki.</div>
 </div>
 
 <div class="kartu" id="b2">
 <label class="judul" for="namaPilih"><span class="no">2.</span> Nama Anda <span class="wajib">*</span></label>
-<p class="ket">Pilih nama Anda dari daftar. Kalau nama Anda tidak ada, pilih <em>“Nama saya tidak ada di daftar”</em> lalu tulis nama Anda.</p>
+<p class="ket" id="ketNama">Pilih nama Anda dari daftar. Kalau nama Anda tidak ada, pilih <em>“Nama saya tidak ada di daftar”</em> lalu tulis nama Anda.</p>
 <select id="namaPilih" name="namaPilih" disabled><option value="">— Pilih perutusan dulu (no. 1) —</option></select>
 <input type="text" id="namaLain" name="namaLain" autocomplete="name" maxlength="120" placeholder="Tulis nama lengkap Anda" aria-label="Nama Anda (tulis sendiri)" hidden>
 <div class="galat">Nama wajib dipilih atau diisi.</div>
@@ -146,7 +147,7 @@ select:disabled{background:#f6f1f1;color:var(--redup)}
 (function(){
   var $=function(s){return document.querySelector(s)};
   var LAIN='__lain__';
-  var f=$('#f'), pd=$('#pd'), namaPilih=$('#namaPilih'), namaLain=$('#namaLain'), lanjutP=$('#lanjutanPublik'), pesan=$('#pesan');
+  var f=$('#f'), pd=$('#pd'), pdLain=$('#pdLain'), ketNama=$('#ketNama'), namaPilih=$('#namaPilih'), namaLain=$('#namaLain'), lanjutP=$('#lanjutanPublik'), pesan=$('#pesan');
   var NAMA=JSON.parse($('#data-nama').textContent);
   // No. 1: daftar PD
   JSON.parse($('#data-pd').textContent).forEach(function(g){
@@ -154,17 +155,27 @@ select:disabled{background:#f6f1f1;color:var(--redup)}
     g[1].forEach(function(n){var o=document.createElement('option'); o.value=n; o.textContent=n; og.appendChild(o);});
     pd.appendChild(og);
   });
+  pd.appendChild(opsiPd(LAIN,'Lainnya (tulis sendiri)'));
+  function opsiPd(v,t){var o=document.createElement('option'); o.value=v; o.textContent=t; return o;}
+  function pdDipilih(){ return pd.value===LAIN ? pdLain.value.trim() : pd.value; }
   // No. 2: daftar nama sesuai perutusan
   function opsi(v,t){var o=document.createElement('option'); o.value=v; o.textContent=t; return o;}
   function isiNama(){
     namaPilih.innerHTML=''; namaLain.value=''; namaLain.hidden=true;
+    var tulisPd = pd.value===LAIN;
+    pdLain.hidden=!tulisPd; if(!tulisPd) pdLain.value='';
+    namaPilih.hidden=false; ketNama.hidden=false;
+    if(tulisPd){ // perutusan ditulis sendiri: tidak ada daftar nama, langsung isian nama
+      namaPilih.appendChild(opsi(LAIN,'Nama saya tidak ada di daftar (tulis sendiri)'));
+      namaPilih.value=LAIN; namaPilih.disabled=false; namaPilih.hidden=true; ketNama.hidden=true; namaLain.hidden=false; return;
+    }
     if(!pd.value){ namaPilih.appendChild(opsi('','— Pilih perutusan dulu (no. 1) —')); namaPilih.disabled=true; return; }
     namaPilih.disabled=false;
     namaPilih.appendChild(opsi('','— Pilih nama —'));
     (NAMA[pd.value]||[]).forEach(function(n){ namaPilih.appendChild(opsi(n,n)); });
     namaPilih.appendChild(opsi(LAIN,'Nama saya tidak ada di daftar (tulis sendiri)'));
   }
-  pd.addEventListener('change',isiNama);
+  pd.addEventListener('change',function(){ isiNama(); if(pd.value===LAIN) pdLain.focus(); });
   namaPilih.addEventListener('change',function(){ namaLain.hidden = namaPilih.value!==LAIN; if(!namaLain.hidden) namaLain.focus(); });
   function namaDipilih(){ return namaPilih.value===LAIN ? namaLain.value.trim() : namaPilih.value; }
   // No. 4: media sosial (bisa lebih dari satu)
@@ -190,7 +201,7 @@ select:disabled{background:#f6f1f1;color:var(--redup)}
   function periksa(){
     var salah=[];
     function tandai(id,ok){ $('#'+id).classList.toggle('salah',!ok); if(!ok) salah.push(id); }
-    tandai('b1', !!pd.value);
+    tandai('b1', pdDipilih().length>=2);
     tandai('b2', namaDipilih().length>=2);
     tandai('b3', !!nilai('izin_publik'));
     if(nilai('izin_publik')==='ya'){
@@ -203,13 +214,13 @@ select:disabled{background:#f6f1f1;color:var(--redup)}
   f.addEventListener('submit',function(e){
     e.preventDefault(); pesan.className=''; pesan.textContent='';
     var salah=periksa();
-    if(salah.length){ var k=$('#'+salah[0]); k.scrollIntoView({behavior:'smooth',block:'center'}); var i=k.querySelector('input:not([hidden]),select,textarea'); if(i) i.focus({preventScroll:true}); return; }
+    if(salah.length){ var k=$('#'+salah[0]); k.scrollIntoView({behavior:'smooth',block:'center'}); var i=k.querySelector('input:not([hidden]),select:not([hidden]),textarea'); if(k.id==='b1'&&pd.value===LAIN) i=pdLain; if(i) i.focus({preventScroll:true}); return; }
     var publikYa=nilai('izin_publik')==='ya';
     var sos=[].map.call(ds.querySelectorAll('input'),function(i){return i.value.trim()}).filter(Boolean);
     var data={
       nama:namaDipilih(),
       nama_di_daftar: namaPilih.value!==LAIN,
-      pd:pd.value,
+      pd:pdDipilih(),
       izin_publik:publikYa,
       sosmed: publikYa && sos.length ? sos : null,
       email: publikYa ? $('#email').value.trim() : null,
