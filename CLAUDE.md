@@ -85,6 +85,8 @@ sampai pengguna meminta.
   `pengaturan.persetujuan1_buka` + fungsi `persetujuan1_buka()`. SQL: `formulir-1/setup-supabase.sql`.
 - Tombol buka/tutup Persetujuan-1 untuk admin ada di Info-BPK `member/admin/` (kartu "Formulir Persetujuan-1"),
   memanggil `atur_persetujuan1(p_buka)` dan `jumlah_persetujuan1()` (khusus `member.admin = true`, dibuat 21 Des 2026).
+- Tombol **Lihat hasil** di kartu Persetujuan-1 dan -2 (Info-BPK `member/admin/`, 21 Des 2026): tabel jawaban terakhir per nama + Unduh CSV,
+  lewat `hasil_persetujuan1()` / `hasil_persetujuan2()` (khusus admin; SQL di `formulir-1/setup-supabase.sql`).
 
 ## Sementara
 
