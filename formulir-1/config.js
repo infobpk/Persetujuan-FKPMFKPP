@@ -8,5 +8,6 @@ window.FORM_SUPABASE = {
   SUPABASE_URL: 'https://tzkwrtjqnqgaowxfomvb.supabase.co',
   SUPABASE_KEY: 'sb_publishable_YQb-C1Ezb-kvWicfa_Nj-w_JJix6NOX',
   TABEL: 'persetujuan_pewarta1',
-  FUNGSI_BUKA: 'persetujuan1_buka'
+  FUNGSI_BUKA: 'persetujuan1_buka',
+  BUCKET_FOTO: 'foto-persetujuan'
 };

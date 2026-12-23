@@ -71,10 +71,13 @@ sampai pengguna meminta.
 
 - Link: **https://infobpk.github.io/Persetujuan-FKPMFKPP/formulir-1/**. Salinan formulir utama; formulir utama tetap dipakai.
 - Urutan: 1 Perutusan (dropdown sama) → 2 Nama (dropdown sesuai perutusan + "Nama saya tidak ada di daftar" → isian) →
-  3 Izin publik → 4 Media sosial & 5 Email (muncul & wajib bila 3 = Ya) → 6 Izin koordinator (nomornya jadi 4 bila 3 = Tidak) →
-  7 Nomor HP (WhatsApp) & 8 Tanggal lahir (muncul & wajib bila izin koordinator = Ya; nomor ikut bergeser; 21 Des 2026;
+  3 Izin publik → 4 Media sosial, 5 Email & 6 Foto (muncul & wajib bila 3 = Ya) → 7 Izin koordinator (nomornya jadi 4 bila 3 = Tidak) →
+  8 Nomor HP (WhatsApp) & 9 Tanggal lahir (muncul & wajib bila izin koordinator = Ya; nomor ikut bergeser; 21 Des 2026;
   kolom `whatsapp` format `62…`, `tanggal_lahir`; view `persetujuan_pewarta1_terbaru` punya `usia`) → Kirim.
-  Tidak ada foto dan perubahan data.
+  Tidak ada pertanyaan perubahan data.
+- **Foto** (23 Des 2026, permintaan pengguna: wajib): diperkecil di perangkat (800 px, JPG), diunggah ke bucket privat `foto-persetujuan`
+  folder `p1/` (`p1/<uuid>.jpg`, disimpan di kolom `foto`; policy "unggah foto persetujuan 1", hanya saat formulir buka). Wajib diperiksa di
+  halaman saja, tidak di database. Jawaban sebelum 23 Des tidak punya foto. Foto tidak otomatis tampil di situs Info-BPK.
 - **Usia minimal 20 tahun** (21 Des 2026, permintaan pengguna) di formulir-1 & formulir-2: `#lahir` max = hari ini − 20 tahun,
   keterangan + pesan galat menyebut tahun lahir; di database constraint `usia_minimal_20` (not valid: jawaban lama tidak diperiksa).
 - Perutusan no. 1 punya pilihan terakhir **"Lainnya (tulis sendiri)"** (21 Des 2026): muncul isian `#pdLain`, teksnya disimpan di kolom `pd`;
