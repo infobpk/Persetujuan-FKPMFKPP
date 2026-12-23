@@ -9,5 +9,6 @@ window.FORM_SUPABASE = {
   SUPABASE_KEY: 'sb_publishable_YQb-C1Ezb-kvWicfa_Nj-w_JJix6NOX',
   TABEL: 'persetujuan_pewarta1',
   FUNGSI_BUKA: 'persetujuan1_buka',
+  TABEL_FOTO: 'foto_susulan1',
   BUCKET_FOTO: 'foto-persetujuan'
 };
