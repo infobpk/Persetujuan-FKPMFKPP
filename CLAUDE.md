@@ -24,6 +24,9 @@ Kondisi per **17 Des 2026**.
    Perubahan tampilan perlu konfirmasi pengguna dulu sebelum push.
 5. Kalau mengganti gambar logo, naikkan `?v=` di tag `<img>` supaya browser memuat versi baru.
 
+6. Gambar pratinjau link (WhatsApp): `pratinjau.jpg` di root (1200×630, logo FKPM & FKPP berdampingan, 24 Des 2026), dipanggil lewat
+   tag `og:image` di kedua formulir. Kalau gambarnya diganti, naikkan `?v=` di tag itu.
+
 ## Isi formulir (keputusan pengguna)
 
 Banner: bilah gelap "BPK PKK KAJ · Persetujuan Data", lalu kartu dengan logo FKPM & FKPP berdampingan (ukuran kecil,
